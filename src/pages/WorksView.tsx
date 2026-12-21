@@ -189,7 +189,47 @@ export const WorksView: React.FC<WorksViewProps> = ({ onSelectProject }) => {
           })}
         </div>
 
-        {null}
+        <section aria-label="Commercial experience" className="mt-16">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-4 space-y-3">
+              <p className="font-mono-tabular text-xs tracking-[0.16em] text-verdigris uppercase">
+                Commercial Work
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+                {COMMERCIAL_EXPERIENCE.company}
+              </h2>
+              <p className="font-mono-tabular text-xs text-ink-muted">
+                {COMMERCIAL_EXPERIENCE.period}
+              </p>
+              <p className="text-sm leading-relaxed text-ink-soft pt-2">
+                {COMMERCIAL_EXPERIENCE.summary}
+              </p>
+            </div>
+
+            <div className="lg:col-span-8 divide-y divide-ink/14 border-y border-ink/14">
+              {COMMERCIAL_EXPERIENCE.projects.map((item) => (
+                <div
+                  key={item.id}
+                  className="grid grid-cols-1 gap-4 py-6 sm:grid-cols-12 sm:items-start"
+                >
+                  <div className="sm:col-span-5 space-y-1">
+                    <span className="font-mono-tabular text-xs text-verdigris">
+                      {item.index} · {item.role}
+                    </span>
+                    <h3 className="font-display text-lg font-bold text-ink">{item.title}</h3>
+                  </div>
+
+                  <div className="sm:col-span-7 space-y-2">
+                    <p className="text-sm leading-relaxed text-ink-soft">{item.summary}</p>
+                    <p className="font-mono-tabular text-xs text-ink-muted">
+                      {item.scope.join(' · ')}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );
