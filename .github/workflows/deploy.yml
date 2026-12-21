@@ -23,6 +23,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node scripts/export-pages.mjs
+      - run: node scripts/verify-pages.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
