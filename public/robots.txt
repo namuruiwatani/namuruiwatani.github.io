@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://namuruiwatani.github.io/namuru-spatial/sitemap.xml
+Sitemap: https://namuruiwatani.github.io/sitemap.xml

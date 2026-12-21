@@ -197,7 +197,7 @@ function upsertCanonical(href: string): void {
   link.setAttribute('href', href);
 }
 
-const PROD_ORIGIN = 'https://namuruiwatani.github.io/namuru-spatial';
+const PROD_ORIGIN = 'https://namuruiwatani.github.io';
 
 export function useDocumentMeta(
   view: ResolvedView,
