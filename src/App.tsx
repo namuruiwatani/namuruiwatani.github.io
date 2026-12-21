@@ -17,7 +17,7 @@ import {
   parseAppUrl,
   type ResolvedView,
 } from './utils/routing';
-
+import { useDocumentMeta } from './seo/useDocumentMeta';
 import { PALETTE } from './styles/palette';
 import { BrandMark } from './components/BrandMark';
 import { SpatialIndex } from './components/SpatialIndex';
@@ -83,7 +83,7 @@ export default function App() {
     selectedProjectRef.current = selectedProject;
   }, [selectedProject]);
 
-
+  useDocumentMeta(route, selectedProject?.id ?? null, pathname);
 
   const clearPendingTransition = useCallback(() => {
     if (swapTimerRef.current !== null) {
