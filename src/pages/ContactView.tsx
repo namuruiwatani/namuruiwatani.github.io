@@ -71,7 +71,19 @@ export const ContactView: React.FC = () => {
             </a>
 
             <div className="mt-6 flex items-center gap-4">
-              {null}
+              <button
+                type="button"
+                onClick={handleCopy}
+                data-cursor="magnetic"
+                className="inline-flex items-center gap-2 border border-ink/28 px-4 py-2 font-mono-tabular text-xs tracking-[0.12em] text-ink uppercase transition-colors hover:border-verdigris hover:text-verdigris min-h-[44px]"
+              >
+                {copied ? (
+                  <Check className="h-4 w-4 text-verdigris" aria-hidden="true" />
+                ) : (
+                  <Copy className="h-4 w-4" aria-hidden="true" />
+                )}
+                <span>{copied ? 'Email Copied' : 'Copy Email'}</span>
+              </button>
               <span className="sr-only" aria-live="polite">
                 {copied ? `${IDENTITY.email} copied to clipboard.` : ''}
               </span>
