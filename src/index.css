@@ -1,1 +1,104 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", "Zen Kaku Gothic New", sans-serif;
+  --font-kanji: "Shippori Mincho", serif;
+  --font-sans: "Zen Kaku Gothic New", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-sumi: #0b0e14;
+  --color-indigo-slate: #0f141d;
+  --color-graphite: #161d28;
+  --color-elevated: #1c2432;
+  --color-porcelain: #eff0eb;
+  --color-alabaster: #f6f6f3;
+  --color-paper-white: #edefe9;
+  --color-stone: #949eae;
+  --color-celadon: #83b2a4;
+  --color-verdigris: #24594f;
+  --color-ink: #141923;
+  --color-ink-soft: #2e3542;
+  --color-ink-muted: #4e5664;
+  --color-slate-blue: #6e85a3;
+}
+
+:root {
+  --measure-canvas: 1440px;
+  --measure-editorial: 1280px;
+  --measure-prose: 64ch;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-indigo-slate);
+    color: var(--color-paper-white);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-indigo-slate);
+    color: var(--color-paper-white);
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :lang(ja) {
+    line-break: strict;
+    word-break: normal;
+    font-feature-settings: "palt" 1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-celadon);
+    outline-offset: 3px;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-kanji {
+  font-family: var(--font-kanji);
+  line-break: strict;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  line-break: strict;
+}
+
+.container-canvas {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--measure-canvas);
+}
+
+.container-editorial {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--measure-editorial);
+}
+
