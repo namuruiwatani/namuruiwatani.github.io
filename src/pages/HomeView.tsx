@@ -1,4 +1,138 @@
 import React from 'react';
-import type { RouteId, ProjectEntry } from '../data/universeData';
-interface HomeViewProps { onNavigate: (route: RouteId) => void; onSelectProject: (project: ProjectEntry) => void }
-export const HomeView: React.FC<HomeViewProps> = ({onNavigate}) => <section><h1>Namuru Iwatani</h1><p>Software Developer</p><button onClick={() => onNavigate('works')}>Selected Works</button></section>;
+import { ArrowUpRight } from 'lucide-react';
+import { PROJECTS, type ProjectEntry, type RouteId } from '../data/universeData';
+import { BrandMark } from '../components/BrandMark';
+import { FitLine } from '../components/FitLine';
+import { HomeBackdrop } from '../components/HomeBackdrop';
+import { TensionAxisCanvas } from '../components/TensionAxisCanvas';
+import {
+  FluidTextAperture,
+  PhysicsFluidText,
+  WavePathTypography,
+} from '../components/KineticTypography';
+import opticalImg from '../assets/images/home_arch_desktop_1797440824650.jpg';
+
+interface HomeViewProps {
+  onNavigate: (route: RouteId) => void;
+  onSelectProject: (project: ProjectEntry) => void;
+}
+
+export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onSelectProject }) => {
+  const handleChapterLink = (e: React.MouseEvent<HTMLAnchorElement>, target: RouteId) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigate(target);
+  };
+
+  return (
+    <div className="relative z-10 bg-indigo-slate text-paper-white overflow-x-clip">
+      <h1 className="sr-only">Namuru Iwatani — Software Developer</h1>
+
+      <div className="relative overflow-hidden">
+        <HomeBackdrop />
+
+        <section className="relative z-10 hidden md:flex min-h-screen flex-col justify-between px-8 pt-24 pb-10 lg:px-12 lg:pr-24">
+          <div className="flex items-start justify-between">
+            <div className="space-y-2">
+              <p className="font-mono-tabular text-xs tracking-[0.16em] text-stone uppercase">
+                00 · Software Developer
+              </p>
+            </div>
+            <span
+              aria-hidden="true"
+              lang="ja"
+              className="writing-vertical font-kanji text-xl tracking-[0.28em] text-paper-white/85 select-none"
+            >
+              流動する宇宙
+            </span>
+          </div>
+
+          <div className="my-auto py-4">
+            <FitLine
+              textForMeasure="NAMURU"
+              textClassName="font-display font-extrabold tracking-[-0.04em]"
+              minPx={64}
+              maxPx={188}
+              fillRatio={0.74}
+            >
+              <div className="text-paper-white">
+                <PhysicsFluidText text="NAMURU" sensitivity={0.85} />
+              </div>
+            </FitLine>
+
+            <div className="relative my-3 grid grid-cols-12 items-center gap-4 border-y border-paper-white/14 py-3">
+              <div className="col-span-3 flex items-center gap-4">
+                <BrandMark size={52} context="hero" variant="dark" interactive physicsReactive />
+                <span className="font-mono-tabular text-xs tracking-[0.14em] text-stone uppercase">
+                  Interactive axis
+                </span>
+              </div>
+
+              <div className="col-span-6 h-16">
+                <TensionAxisCanvas />
+              </div>
+
+              <div className="col-span-3 text-right">
+                <span lang="ja" className="font-kanji text-sm tracking-[0.18em] text-celadon">
+                  岩谷 奈夢瑠
+                </span>
+              </div>
+            </div>
+
+            <FitLine
+              textForMeasure="IWATANI"
+              textClassName="font-display font-extrabold tracking-[-0.04em]"
+              minPx={64}
+              maxPx={188}
+              fillRatio={0.74}
+              className="text-right"
+            >
+              <div className="text-stroke-ivory hover:text-paper-white transition-colors">
+                <PhysicsFluidText text="IWATANI" sensitivity={0.85} />
+              </div>
+            </FitLine>
+          </div>
+
+        <nav
+          aria-label="Section links"
+          className="flex items-center justify-between border-t border-paper-white/12 pt-5 font-mono-tabular text-xs"
+        >
+          <div className="flex items-center gap-8">
+            <a
+              href="/works"
+              onClick={(e) => handleChapterLink(e, 'works')}
+              data-cursor="magnetic"
+              className="inline-flex items-center gap-2 tracking-[0.16em] text-paper-white uppercase hover:text-celadon transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>01. Works</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-celadon" aria-hidden="true" />
+            </a>
+            <a
+              href="/about"
+              onClick={(e) => handleChapterLink(e, 'about')}
+              data-cursor="magnetic"
+              className="tracking-[0.16em] text-stone uppercase hover:text-paper-white transition-colors whitespace-nowrap shrink-0"
+            >
+              02. About
+            </a>
+            <a
+              href="/contact"
+              onClick={(e) => handleChapterLink(e, 'contact')}
+              data-cursor="magnetic"
+              className="tracking-[0.16em] text-stone uppercase hover:text-paper-white transition-colors whitespace-nowrap shrink-0"
+            >
+              03. Contact
+            </a>
+          </div>
+
+          <span className="text-stone">Scroll ↓</span>
+        </nav>
+      </section>
+
+      {null}
+      </div>
+
+      {null}
+    </div>
+  );
+};
