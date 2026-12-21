@@ -124,6 +124,42 @@ export const FIVE_CHARACTERS: KanjiMotif[] = [
   },
 ];
 
+export const COMMERCIAL_EXPERIENCE = {
+  company: 'Apex Media Masters LLC',
+  period: '2025 · Approx. 7 months · Remote',
+  role: 'Full-Stack Software Developer',
+  summary:
+    'Contributed to collaborative full-stack development across multiple client projects, working on frontend implementation, backend functionality, third-party integrations, and data processing within a remote development team.',
+  projects: [
+    {
+      id: 'it-agency-site',
+      index: '01',
+      title: 'Lumex Agency — Digital Agency Website',
+      role: 'Frontend Developer',
+      summary:
+        'Collaborated with designers and developers on the development and ongoing improvement of a digital agency website. Contributed to frontend implementation based on design specifications, assisted with backend tasks, integrated Odoo CRM functionality, and configured internal automation tools.',
+      scope: [
+        'Collaborative Frontend Development',
+        'Backend Tasks & Odoo CRM Integration',
+        'Internal Tools & Workflow Configuration',
+      ],
+    },
+    {
+      id: 'ticketing-platform',
+      index: '02',
+      title: 'Gray Area — House Music & Event Platform',
+      role: 'Full-Stack Developer',
+      summary:
+        'Worked as part of a development team contributing to full-stack features for a house music and event ticketing platform. Focused on event-data parser logic, helping ingest, process, and normalize listings from different sources for integration into core ticketing workflows.',
+      scope: [
+        'Collaborative Full-Stack Development',
+        'Event Data Parsing & Normalization',
+        'Ticketing Workflow Integration',
+      ],
+    },
+  ] as CommercialWorkItem[],
+};
+
 export const PROJECTS: ProjectEntry[] = [
   {
     id: 'yuni',
