@@ -23,7 +23,7 @@ import { BrandMark } from './components/BrandMark';
 import { SpatialIndex } from './components/SpatialIndex';
 import { FluidTransition } from './components/FluidTransition';
 import { OpeningSequence } from './components/OpeningSequence';
-
+import { CustomCursor } from './components/CustomCursor';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { HomeView } from './pages/HomeView';
 import { WorksView } from './pages/WorksView';
@@ -307,7 +307,7 @@ export default function App() {
         Skip to content
       </a>
 
-
+      <CustomCursor lightSurface={chapter.light} />
 
         {introActive && <OpeningSequence onComplete={() => setIntroActive(false)} />}
 
