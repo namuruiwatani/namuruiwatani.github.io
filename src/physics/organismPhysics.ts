@@ -171,7 +171,19 @@ class OrganismPhysicsEngine {
     }
   }
 
-  private onScroll = () => {};
+  private onScroll = () => {
+    if (this.scrollLocked) return;
+    const sy = window.scrollY;
+    const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    this.scrollProgress = Math.min(Math.max(sy / maxScroll, 0), 1);
+    const dy = sy - this.lastScrollY;
+    this.lastScrollY = sy;
+    if (!this.reducedMotion) {
+      this.scrollVel = Math.max(-2.5, Math.min(2.5, this.scrollVel + dy * 0.008));
+      this.energy = Math.min(1, this.energy + Math.min(Math.abs(dy) * 0.002, 0.3));
+    }
+  };
+
   private loop = (now: number) => {
     const dt = Math.min((now - this.lastTime) * 0.001, 0.05);
     this.lastTime = now;
