@@ -205,7 +205,43 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onSelectProject 
       </section>
       </div>
 
-      {null}
+      <section className="border-t border-paper-white/10 py-14 sm:py-24">
+        <h2 className="sr-only">Portfolio Overview & Featured Project</h2>
+        <div className="hidden sm:block">
+          <WavePathTypography />
+        </div>
+
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 lg:pr-24">
+          <FluidTextAperture headline="流動する宇宙" imageSrc={opticalImg} />
+
+          <div className="mt-8 grid grid-cols-1 gap-8 border-t border-paper-white/10 pt-8 md:grid-cols-12 md:items-end">
+            <p className="md:col-span-6 text-sm sm:text-base leading-relaxed text-stone">
+              From production web apps and data pipelines to static publishing and browser graphics,
+              this portfolio brings together recent client work and open-source repositories.
+            </p>
+
+            <div className="md:col-span-6 flex flex-wrap md:justify-end gap-6 font-mono-tabular text-xs uppercase tracking-[0.14em]">
+              <button
+                type="button"
+                onClick={() => onSelectProject(PROJECTS[0])}
+                data-cursor="view"
+                className="inline-flex items-center gap-2 text-celadon hover:underline min-h-[44px]"
+              >
+                <span>Featured: {PROJECTS[0].title}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <a
+                href="/works"
+                onClick={(e) => handleChapterLink(e, 'works')}
+                data-cursor="magnetic"
+                className="inline-flex items-center text-paper-white hover:text-celadon transition-colors min-h-[44px]"
+              >
+                All Works →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };
