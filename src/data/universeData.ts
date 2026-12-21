@@ -124,4 +124,92 @@ export const FIVE_CHARACTERS: KanjiMotif[] = [
   },
 ];
 
-export const PROJECTS: ProjectEntry[] = [];
+export const PROJECTS: ProjectEntry[] = [
+  {
+    id: 'yuni',
+    index: '01',
+    title: 'YUNI',
+    japaneseSubtitle: 'オンチェーン解析',
+    classification: 'VERIFIED REPOSITORY',
+    badgeLabel: 'Personal Repository',
+    year: '2026',
+    category: 'Web Application · On-Chain Analytics',
+    summary:
+      'On-chain analytics dashboard for inspecting recent token buyers and wallet holding behavior across Ethereum, Base, Arbitrum, and BNB Smart Chain.',
+    narrative:
+      'I built YUNI to make short-term wallet behavior transparent using explainable FIFO rules instead of opaque scoring. Queries pair indexed Bitquery DEXTrades swap events per token across a 90-day lookback (up to 1,000 trades) and fall back—clearly labeled—to Etherscan V2 ERC-20 transfer history when no DEX swaps are returned. Flags classify completed matches into Red (under 3h, or under 24h with loss below -20%), Green (every match over 3d with positive P&L), Yellow, or Unknown, with a separate Low activity marker below 5 matches. Results are not predictions or investment advice.',
+    architecture: [
+      'Bitquery GraphQL discovery (1h, 6h, 24h default, 7d) with 500-row paging, 10,000-row scan cap, 60-wallet ceiling, and 5-worker FIFO concurrency.',
+      'Etherscan V2 tokentx fallback with 2x rate-limit retries and 10s provider timeouts, labeled distinctly from confirmed DEX trades.',
+      'Upstash Redis shared caching using a 5-minute fresh TTL plus 5-minute stale-while-revalidate grace via Next.js after() (X-Cache: HIT|MISS|STALE).',
+      'Operational routes (/api/health, Pino JSON logs, bearer-protected admin coverage and cache invalidation), CSV/JSON export, and localStorage watchlist.',
+    ],
+    stack: [
+      'TypeScript',
+      'Next.js 16',
+      'React 19',
+      'Tailwind CSS',
+      'Recharts',
+      'Bitquery GraphQL',
+      'Etherscan V2',
+      'Upstash Redis',
+      'Pino',
+      'Vitest',
+    ],
+    repoUrl: 'https://github.com/namuruiwatani/yuni',
+    image: '/assets/results-placeholder_955d79a7.png',
+    imageWidth: 2544,
+    imageHeight: 1424,
+    imageAlt:
+      'YUNI dark-themed on-chain wallet analytics interface displaying a token/wallet search input, Red wallet assessment card, and recent ERC-20 transfers table',
+    kanjiAnchor: '岩',
+    visualPalette: {
+      primary: PALETTE.dark.graphite,
+      accent: PALETTE.dark.accent,
+    },
+  },
+  {
+    id: 'amane',
+    index: '02',
+    title: 'AMANE',
+    japaneseSubtitle: '雨音',
+    classification: 'VERIFIED REPOSITORY',
+    badgeLabel: 'Personal Repository',
+    year: '2026',
+    category: 'WebGL Audio Experience · Interactive UI',
+    summary:
+      'Interactive WebGL audio space and editorial music player responding to pointer velocity, scroll depth, simulated water ripples, and audio playback energy.',
+    narrative:
+      'AMANE (雨音) pairs layered illustration plates and serif typography with a real-time Three.js surface. A 112×64 2D wave-equation solver drives refraction and ambient raindrops across the scene, while a multi-frame character cutout breathes, sways, and blinks through a custom GLSL shader. Track manifests stream from Cloudflare R2 with strict origin validation into a minimal floating player with a live waveform canvas and slide-over library drawer.',
+    architecture: [
+      '2D wave-equation solver (112×64 grid) packed into a THREE.DataTexture for real-time refraction, specular highlights, and session-persisted Ripple/Still toggle.',
+      'Procedural fBM mist and ink-vein paper shader blended with layered artwork plates, prefers-reduced-motion handling, and automatic DOM fallback without WebGL.',
+      'Multi-frame character cutout (open, half, closed) with alpha mask and GLSL breathing, pointer/audio-reactive sway, face ripple protection, and random blink timing.',
+      'Canvas 2D rain, motes, and drifting petals paired with GSAP stage choreography, Cloudflare R2 manifest caching, live waveform seek bar, and library drawer.',
+    ],
+    stack: [
+      'TypeScript',
+      'React 19',
+      'Three.js',
+      'GLSL',
+      'Canvas 2D',
+      'GSAP',
+      'Tailwind CSS v4',
+      'Vite',
+      'Express',
+      'Cloudflare R2',
+    ],
+    repoUrl: 'https://github.com/namuruiwatani/amane',
+    liveUrl: 'https://namuruiwatani.github.io/amane/',
+    image: '/assets/amane__2__658990e4.png',
+    imageWidth: 2366,
+    imageHeight: 1424,
+    imageAlt:
+      'AMANE pale porcelain WebGL music experience showing serif display typography, illustrated character over floating stone shards, botanical line art, Ripple toggle, and floating audio player bar',
+    kanjiAnchor: '音',
+    visualPalette: {
+      primary: PALETTE.dark.ink,
+      accent: PALETTE.dark.text,
+    },
+  },
+];
