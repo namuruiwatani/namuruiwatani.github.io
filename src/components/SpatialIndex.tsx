@@ -37,7 +37,11 @@ export const SpatialIndex: React.FC<SpatialIndexProps> = ({
   const drawerRef = useRef<HTMLDivElement | null>(null);
   const closeDrawerRef = useRef<HTMLButtonElement | null>(null);
 
-  
+  useEffect(() => {
+    return organismPhysics.subscribe((snap) => {
+      setScrollRatio(snap.scrollProgress);
+    });
+  }, []);
 
   const closeOverlay = useCallback(() => {
     setOverlayOpen(false);
