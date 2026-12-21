@@ -55,7 +55,24 @@ export const SpatialIndex: React.FC<SpatialIndexProps> = ({
     onClose: closeOverlay,
   });
 
-  
+  useEffect(() => {
+    if (!overlayOpen || !drawerRef.current) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const el = drawerRef.current;
+    gsap.killTweensOf(el);
+    if (reduced) {
+      gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.1 });
+    } else {
+      gsap.fromTo(
+        el,
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.22, ease: 'power3.out', clearProps: 'transform' },
+      );
+    }
+    return () => {
+      gsap.killTweensOf(el);
+    };
+  }, [overlayOpen]);
 
   const activeCoord =
     COORDINATES.find((c) => c.id === activeRoute) ||
