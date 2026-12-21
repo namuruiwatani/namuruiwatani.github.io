@@ -136,7 +136,20 @@ export const AboutView: React.FC<AboutViewProps> = ({ activeKanji, onSelectKanji
                 </span>
               </div>
 
-              {null}
+              <div className="sm:col-span-7 space-y-4">
+                <p className="font-mono-tabular text-xs tracking-[0.16em] text-celadon uppercase">
+                  {currentMotif.romaji} · {currentMotif.theme}
+                </p>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-paper-white">
+                  {currentMotif.title}
+                </h2>
+                <p className="text-sm sm:text-base leading-relaxed text-stone">
+                  {currentMotif.interpretation}
+                </p>
+                <p className="border-t border-paper-white/12 pt-3 font-mono-tabular text-xs text-paper-white/80">
+                  Stack: {currentMotif.engineeringParallel}
+                </p>
+              </div>
             </div>
           </div>
         </section>
