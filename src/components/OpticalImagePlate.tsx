@@ -277,7 +277,289 @@ export const OpticalImagePlate: React.FC<OpticalImagePlateProps> = ({
     setImgError(false);
   }, [src]);
 
-  
+  useEffect(() => {
+    if (imgError) return;
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!finePointer || reducedMotion) return;
+
+    const wrap = wrapRef.current;
+    const mount = mountRef.current;
+    if (!wrap || !mount) return;
+
+    const isSoftwareGl = detectSoftwareGl();
+
+    const renderer = new THREE.WebGLRenderer({
+      alpha: true,
+      antialias: !isSoftwareGl,
+      powerPreference: 'default',
+    });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setClearColor(0x000000, 0);
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.75));
+    const canvas = renderer.domElement;
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.display = 'block';
+    mount.appendChild(canvas);
+
+    const scene = new THREE.Scene();
+    const fov = 34;
+    const camera = new THREE.PerspectiveCamera(fov, 16 / 10, 0.1, 20);
+    const camZ = (0.5 * CANVAS_PAD) / Math.tan(THREE.MathUtils.degToRad(fov * 0.5));
+    camera.position.set(0, 0, camZ);
+
+    const uTex = { value: null as THREE.Texture | null };
+    const uRes = { value: new THREE.Vector2(1, 1) };
+    const uTexRes = { value: new THREE.Vector2(16, 10) };
+    const uPtr = { value: new THREE.Vector2(0.5, 0.5) };
+    const uVel = { value: new THREE.Vector2(0, 0) };
+    const uHover = { value: 0 };
+    const uAspect = { value: 1.6 };
+    const uIntroProgress = { value: 0 };
+    const uIntroActive = { value: 0 };
+    const uIntroStrength = { value: 1.0 };
+
+    const geometry = new THREE.PlaneGeometry(1, 1, 64, 40);
+    const material = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      vertexShader: VERTEX_SHADER,
+      fragmentShader: FRAGMENT_SHADER,
+      uniforms: {
+        uTex,
+        uRes,
+        uTexRes,
+        uPtr,
+        uVel,
+        uHover,
+        uAspect,
+        uIntroProgress,
+        uIntroActive,
+        uIntroStrength,
+      },
+    });
+    materialRef.current = material;
+
+    const mesh = new THREE.Mesh(geometry, material);
+    scene.add(mesh);
+
+    let disposed = false;
+    let texLoaded = false;
+    let loadedTexture: THREE.Texture | null = null;
+
+    const loader = new THREE.TextureLoader();
+    loader.setCrossOrigin('anonymous');
+    loader.load(src, (texture) => {
+      if (disposed) {
+        texture.dispose();
+        return;
+      }
+      texture.colorSpace = THREE.NoColorSpace;
+      texture.wrapS = THREE.ClampToEdgeWrapping;
+      texture.wrapT = THREE.ClampToEdgeWrapping;
+      texture.minFilter = THREE.LinearFilter;
+      texture.magFilter = THREE.LinearFilter;
+      texture.generateMipmaps = false;
+      texture.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+      loadedTexture = texture;
+      uTex.value = texture;
+      const img = texture.image as HTMLImageElement | undefined;
+      uTexRes.value.set(img?.naturalWidth || 16, img?.naturalHeight || 10);
+      texLoaded = true;
+      setGlReady(true);
+      if (pointerRef.current.active > 0 || introRef.current.active) {
+        startLoop();
+      }
+    });
+
+    const syncSize = () => {
+      const r = wrap.getBoundingClientRect();
+      const w = Math.max(Math.floor(r.width), 1);
+      const h = Math.max(Math.floor(r.height), 1);
+      const aspect = w / h;
+      const mountW = Math.max(Math.floor(w * CANVAS_PAD), 1);
+      const mountH = Math.max(Math.floor(h * CANVAS_PAD), 1);
+      renderer.setSize(mountW, mountH, false);
+      camera.aspect = mountW / mountH;
+      camera.updateProjectionMatrix();
+      mesh.scale.set(aspect, 1, 1);
+      uAspect.value = aspect;
+      const dpr = renderer.getPixelRatio();
+      uRes.value.set(w * dpr, h * dpr);
+    };
+    syncSize();
+
+    const ro = new ResizeObserver(syncSize);
+    ro.observe(wrap);
+
+    let rafId = 0;
+    let timeoutId = 0;
+    let running = false;
+    let hoverSmooth = 0;
+    let lastVisible = false;
+    let lastNow = performance.now();
+
+    const afterDraw = (cb: () => void) => {
+      const gl = renderer.getContext() as WebGL2RenderingContext;
+      if (typeof gl.fenceSync === 'function') {
+        const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        gl.flush();
+        const poll = () => {
+          if (disposed) {
+            if (sync) gl.deleteSync(sync);
+            return;
+          }
+          const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+          if (state === gl.UNSIGNALED) {
+            timeoutId = window.setTimeout(poll, 5);
+          } else {
+            if (sync) gl.deleteSync(sync);
+            timeoutId = window.setTimeout(cb, 80);
+          }
+        };
+        timeoutId = window.setTimeout(poll, 5);
+      } else {
+        timeoutId = window.setTimeout(cb, 80);
+      }
+    };
+
+    const render = () => {
+      if (disposed) return;
+      const now = performance.now();
+      const dt = Math.min(Math.max((now - lastNow) * 0.001, 0.001), 0.05);
+      lastNow = now;
+      const p = pointerRef.current;
+
+      const stiffness = 36.0;
+      const damping = 10.8;
+      const ax = (p.tx - p.x) * stiffness - p.svx * damping;
+      const ay = (p.ty - p.y) * stiffness - p.svy * damping;
+      p.svx += ax * dt;
+      p.svy += ay * dt;
+      p.x += p.svx * dt;
+      p.y += p.svy * dt;
+
+      const rawVx = (p.tx - p.lastTx) / Math.max(dt, 0.008);
+      const rawVy = (p.ty - p.lastTy) / Math.max(dt, 0.008);
+      p.lastTx = p.tx;
+      p.lastTy = p.ty;
+
+      const velAlpha = 1.0 - Math.exp(-dt * 7.5);
+      p.vx += (Math.max(-1.5, Math.min(1.5, rawVx * 0.28)) - p.vx) * velAlpha;
+      p.vy += (Math.max(-1.5, Math.min(1.5, rawVy * 0.28)) - p.vy) * velAlpha;
+
+      const target = p.active;
+      const hoverRate = target > hoverSmooth ? 3.8 : 2.6;
+      hoverSmooth += (target - hoverSmooth) * (1.0 - Math.exp(-dt * hoverRate));
+      if (Math.abs(target - hoverSmooth) < 0.002) hoverSmooth = target;
+
+      const intro = introRef.current;
+      if (intro.active) {
+        intro.raw = Math.min(1, intro.raw + dt / INTRO_DURATION);
+        const eased = easeIntroProgress(intro.raw);
+        const fadeIn = smoothstepJs(0.0, 0.14, intro.raw);
+        const fadeOut = 1.0 - smoothstepJs(0.70, 1.0, intro.raw);
+        uIntroProgress.value = eased;
+        uIntroActive.value = fadeIn * fadeOut;
+
+        if (intro.raw >= 1) {
+          intro.active = false;
+          intro.raw = 0;
+          uIntroProgress.value = 1;
+          uIntroActive.value = 0;
+        }
+      }
+
+      if (texLoaded && (hoverSmooth > 0.001 || intro.active || uIntroActive.value > 0.001)) {
+        uPtr.value.set(p.x, 1.0 - p.y);
+        uVel.value.set(p.vx, -p.vy);
+        uHover.value = hoverSmooth;
+        renderer.render(scene, camera);
+      }
+
+      const shouldShow =
+        texLoaded &&
+        (p.active > 0 || hoverSmooth > 0.002 || intro.active || uIntroActive.value > 0.002);
+      if (shouldShow !== lastVisible) {
+        lastVisible = shouldShow;
+        setEffectVisible(shouldShow);
+      }
+
+      const keepAlive =
+        p.active > 0 ||
+        intro.active ||
+        uIntroActive.value > 0.001 ||
+        hoverSmooth > 0.002 ||
+        Math.abs(p.vx) > 0.003 ||
+        Math.abs(p.vy) > 0.003 ||
+        Math.abs(p.svx) > 0.003 ||
+        Math.abs(p.svy) > 0.003;
+
+      if (keepAlive) {
+        if (isSoftwareGl) {
+          afterDraw(render);
+        } else {
+          rafId = requestAnimationFrame(render);
+        }
+      } else {
+        hoverSmooth = 0;
+        uIntroActive.value = 0;
+        p.vx = 0;
+        p.vy = 0;
+        p.svx = 0;
+        p.svy = 0;
+        running = false;
+        if (lastVisible) {
+          lastVisible = false;
+          setEffectVisible(false);
+        }
+      }
+    };
+
+    const startLoop = () => {
+      if (disposed || running || !texLoaded) return;
+      running = true;
+      lastNow = performance.now();
+      rafId = requestAnimationFrame(render);
+    };
+    startLoopRef.current = startLoop;
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      disposed = true;
+      running = false;
+      startLoopRef.current = null;
+      introRef.current.active = false;
+      introRef.current.raw = 0;
+      setGlReady(false);
+      setEffectVisible(false);
+    };
+    canvas.addEventListener('webglcontextlost', onContextLost);
+
+    return () => {
+      disposed = true;
+      running = false;
+      startLoopRef.current = null;
+      setGlReady(false);
+      setEffectVisible(false);
+      cancelAnimationFrame(rafId);
+      clearTimeout(timeoutId);
+      ro.disconnect();
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      introRef.current.active = false;
+      introRef.current.raw = 0;
+      materialRef.current = null;
+      geometry.dispose();
+      material.dispose();
+      loadedTexture?.dispose();
+      renderer.dispose();
+      if (canvas.parentElement === mount) {
+        mount.removeChild(canvas);
+      }
+    };
+  }, [src, imgError]);
 
   const updatePointer = (e: React.PointerEvent<HTMLDivElement>, snap = false) => {
     const rect = e.currentTarget.getBoundingClientRect();
