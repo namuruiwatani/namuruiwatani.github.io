@@ -129,7 +129,80 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onSelectProject 
         </nav>
       </section>
 
-      {null}
+      <section className="relative z-10 flex md:hidden min-h-screen flex-col justify-between px-4 pt-24 pb-8">
+        <div className="flex items-start justify-between">
+          <div className="flex items-center gap-3">
+            <BrandMark size={34} context="hero" variant="dark" interactive physicsReactive={false} />
+            <p className="font-mono-tabular text-xs tracking-[0.16em] text-stone uppercase">
+              00 · Software Developer
+            </p>
+          </div>
+          <span
+            aria-hidden="true"
+            lang="ja"
+            className="writing-vertical font-kanji text-base tracking-[0.26em] text-paper-white/85 select-none"
+          >
+            流動する宇宙
+          </span>
+        </div>
+
+        <div className="my-auto py-6 space-y-4">
+          <FitLine
+            textForMeasure="NAMURU"
+            textClassName="font-display font-extrabold tracking-[-0.03em]"
+            minPx={32}
+            maxPx={96}
+            fillRatio={0.95}
+          >
+            <div className="text-paper-white">NAMURU</div>
+          </FitLine>
+
+          <div className="h-12 border-y border-paper-white/14 py-1">
+            <TensionAxisCanvas />
+          </div>
+
+          <FitLine
+            textForMeasure="IWATANI"
+            textClassName="font-display font-extrabold tracking-[-0.03em]"
+            minPx={32}
+            maxPx={96}
+            fillRatio={0.95}
+            className="text-right"
+          >
+            <div className="text-stroke-mineral">IWATANI</div>
+          </FitLine>
+        </div>
+
+        <nav
+          aria-label="Mobile section links"
+          className="grid grid-cols-2 gap-3 border-t border-paper-white/14 bg-indigo-slate/75 backdrop-blur-xs pt-5 font-mono-tabular text-xs uppercase tracking-[0.14em]"
+        >
+          <a
+            href="/works"
+            onClick={(e) => handleChapterLink(e, 'works')}
+            className="flex items-center justify-between border border-paper-white/20 px-4 py-3 text-left text-paper-white min-h-[48px]"
+          >
+            <span>01. Works</span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-celadon" aria-hidden="true" />
+          </a>
+          <a
+            href="/about"
+            onClick={(e) => handleChapterLink(e, 'about')}
+            className="flex items-center justify-between border border-paper-white/20 px-4 py-3 text-left text-paper-white min-h-[48px]"
+          >
+            <span>02. About</span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-celadon" aria-hidden="true" />
+          </a>
+          <a
+            href="/contact"
+            onClick={(e) => handleChapterLink(e, 'contact')}
+            className="col-span-2 flex items-center justify-between border border-paper-white/20 px-4 py-3 text-left text-paper-white min-h-[48px]"
+          >
+            <span>03. Contact</span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-celadon" aria-hidden="true" />
+          </a>
+        </nav>
+      </section>
       </div>
 
       {null}
