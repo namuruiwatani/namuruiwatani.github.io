@@ -22,7 +22,7 @@ import { PALETTE } from './styles/palette';
 import { BrandMark } from './components/BrandMark';
 import { SpatialIndex } from './components/SpatialIndex';
 
-
+import { OpeningSequence } from './components/OpeningSequence';
 
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { HomeView } from './pages/HomeView';
@@ -52,7 +52,9 @@ export default function App() {
 
   const [route, setRoute] = useState<ResolvedView>(initialParsed.view);
   const [pathname, setPathname] = useState<string>(initialParsed.canonicalPath);
-  const [introActive, setIntroActive] = useState(false);
+  const [introActive, setIntroActive] = useState<boolean>(
+    initialParsed.view === 'home' && !initialParsed.projectId,
+  );
   const [activeKanji, setActiveKanji] = useState<KanjiMotif['id'] | null>(null);
   const [selectedProject, setSelectedProject] = useState<ProjectEntry | null>(() =>
     initialParsed.projectId
@@ -307,7 +309,7 @@ export default function App() {
 
 
 
-  
+        {introActive && <OpeningSequence onComplete={() => setIntroActive(false)} />}
 
 
 
