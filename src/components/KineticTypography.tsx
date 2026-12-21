@@ -97,3 +97,61 @@ export const PhysicsFluidText: React.FC<{
   );
 };
 
+export const WavePathTypography: React.FC<{
+  text?: string;
+  className?: string;
+}> = ({
+  text = 'NAMURU IWATANI · BUILDING FOR THE WEB · CODE & CRAFT · LOGIC & DESIGN · DIGITAL EXPERIENCES · CREATIVE TECHNOLOGY · INTERACTION · EXPERIMENTATION · CONTINUOUS LEARNING · ',
+  className = '',
+}) => {
+  const uid = useId().replace(/:/g, '');
+  const pathRef = useRef<SVGPathElement | null>(null);
+  const textPathRef = useRef<SVGTextPathElement | null>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    return organismPhysics.subscribe((snap) => {
+      const amp = 28 + snap.energy * 34 + Math.abs(snap.scrollVel) * 14;
+      const shift = Math.sin(snap.time * 0.9) * 16 + snap.nx * 24;
+      if (pathRef.current) {
+        pathRef.current.setAttribute(
+          'd',
+          `M -40 70 Q 260 ${70 - amp + shift}, 540 70 T 1120 ${70 + amp * 0.4} T 1640 70`,
+        );
+      }
+      if (textPathRef.current) {
+        const offset = ((snap.time * 22 + snap.scrollProgress * 260) % 400) - 200;
+        textPathRef.current.setAttribute('startOffset', `${offset.toFixed(1)}px`);
+      }
+    });
+  }, []);
+
+  return (
+    <svg
+      viewBox="0 0 1500 140"
+      aria-hidden="true"
+      className={`w-full overflow-visible select-none ${className}`}
+    >
+      <defs>
+        <path
+          ref={pathRef}
+          id={`wave-path-${uid}`}
+          d="M -40 70 Q 260 35, 540 70 T 1120 90 T 1640 70"
+        />
+      </defs>
+      <text
+        fill="rgba(237, 239, 233, 0.72)"
+        fontSize="17"
+        letterSpacing="0.22em"
+        className="font-mono-tabular uppercase"
+      >
+        <textPath ref={textPathRef} href={`#wave-path-${uid}`} startOffset="0px">
+          {text + text}
+        </textPath>
+      </text>
+    </svg>
+  );
+};
+
