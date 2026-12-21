@@ -129,7 +129,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onSelectProject 
         </nav>
       </section>
 
-      <section className="relative z-10 flex md:hidden min-h-screen flex-col justify-between px-4 pt-24 pb-8">
+      <section className="relative z-10 flex md:hidden min-h-screen flex-col justify-between px-4 pt-20 pb-8">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
             <BrandMark size={34} context="hero" variant="dark" interactive physicsReactive={false} />
