@@ -218,5 +218,13 @@ export function useDocumentMeta(
 
 
 
+    let ldEl = document.head.querySelector<HTMLScriptElement>('#namuru-jsonld');
+    if (!ldEl) {
+      ldEl = document.createElement('script');
+      ldEl.id = 'namuru-jsonld';
+      ldEl.type = 'application/ld+json';
+      document.head.appendChild(ldEl);
+    }
+    ldEl.textContent = JSON.stringify(meta.jsonLd);
   }, [view, projectId, currentPath]);
 }
