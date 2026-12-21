@@ -75,7 +75,63 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
     }
   }, [project]);
 
-  
+  useLayoutEffect(() => {
+    if (!project) return;
+    setImgError(false);
+    if (dialogRef.current) {
+      dialogRef.current.scrollTop = 0;
+    }
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const backdrop = dialogRef.current;
+    const sheet = sheetRef.current;
+    if (!backdrop || !sheet) return;
+
+    const wasAlreadyOpen = Boolean(prevProjectIdRef.current);
+    prevProjectIdRef.current = project.id;
+
+    gsap.killTweensOf([backdrop, sheet]);
+
+    if (reduced) {
+      gsap.set([backdrop, sheet], { opacity: 1, x: 0, y: 0, scale: 1 });
+      switchDirRef.current = 0;
+      return;
+    }
+
+    if (!wasAlreadyOpen) {
+      gsap.fromTo(
+        backdrop,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.22, ease: 'power2.out' },
+      );
+      gsap.fromTo(
+        sheet,
+        { opacity: 0, y: 22, scale: 0.99 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.28,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        },
+      );
+    } else {
+      const dir = switchDirRef.current || 1;
+      gsap.fromTo(
+        sheet,
+        { opacity: 0.25, x: dir * 24 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.22,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        },
+      );
+      switchDirRef.current = 0;
+    }
+  }, [project?.id]);
 
   useDialogA11y({
     open: Boolean(project),
@@ -270,44 +326,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           </div>
         </div>
 
-        <nav
-          aria-label="Project navigation"
-          className="mt-16 grid grid-cols-1 gap-6 border-t border-paper-white/14 pt-8 sm:grid-cols-2"
-        >
-          <button
-            type="button"
-            onClick={() => handleStep(prevProject, -1)}
-            data-cursor="magnetic"
-            className="flex items-center justify-between border-b border-paper-white/14 pb-5 text-left transition-colors hover:border-celadon min-h-[64px]"
-          >
-            <div>
-              <span className="font-mono-tabular text-xs tracking-[0.14em] text-stone uppercase">
-                Previous Project
-              </span>
-              <p className="mt-1 font-display text-lg font-bold text-paper-white">
-                {prevProject.index}. {prevProject.title}
-              </p>
-            </div>
-            <ArrowLeft className="h-5 w-5 text-celadon shrink-0" aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleStep(nextProject, 1)}
-            data-cursor="magnetic"
-            className="flex items-center justify-between border-b border-paper-white/14 pb-5 text-left transition-colors hover:border-celadon min-h-[64px]"
-          >
-            <div>
-              <span className="font-mono-tabular text-xs tracking-[0.14em] text-stone uppercase">
-                Next Project
-              </span>
-              <p className="mt-1 font-display text-lg font-bold text-paper-white">
-                {nextProject.index}. {nextProject.title}
-              </p>
-            </div>
-            <ArrowRight className="h-5 w-5 text-celadon shrink-0" aria-hidden="true" />
-          </button>
-        </nav>
+        {null}
       </div>
     </div>
   );
