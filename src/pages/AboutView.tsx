@@ -73,7 +73,73 @@ export const AboutView: React.FC<AboutViewProps> = ({ activeKanji, onSelectKanji
           </div>
         </div>
 
-        {null}
+        <section
+          aria-label="Areas of technical focus"
+          className="mt-24 border-t border-paper-white/14 pt-12"
+        >
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4 space-y-5">
+              <div className="space-y-2">
+                <p className="font-mono-tabular text-xs tracking-[0.16em] text-celadon uppercase">
+                  Focus Areas
+                </p>
+                <p className="text-xs leading-relaxed text-stone">
+                  Five areas of engineering work indexed by the characters of{' '}
+                  <span lang="ja">奈夢瑠 岩谷</span>.
+                </p>
+              </div>
+
+              <div className="divide-y divide-paper-white/10 border-y border-paper-white/10">
+                {FIVE_CHARACTERS.map((char) => {
+                  const active = currentMotif.id === char.id;
+                  return (
+                    <button
+                      key={char.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => onSelectKanji(char.id)}
+                      data-cursor="magnetic"
+                      className={`group flex w-full items-center justify-between gap-4 py-3 text-left transition-colors min-h-[48px] ${active ? 'text-celadon' : 'text-stone hover:text-paper-white'
+                        }`}
+                    >
+                      <span className="flex items-baseline gap-4 shrink-0">
+                        <span lang="ja" className="font-kanji text-2xl leading-none">
+                          {char.kanji}
+                        </span>
+                        <span className="font-mono-tabular text-xs tracking-[0.14em] uppercase">
+                          {char.romaji}
+                        </span>
+                      </span>
+                      <span className="inline-flex items-center gap-2 font-mono-tabular text-xs truncate text-right">
+                        <span className="truncate">{char.title}</span>
+                        {active && (
+                          <span
+                            aria-hidden="true"
+                            className="inline-block h-1.5 w-1.5 rounded-full bg-celadon shrink-0"
+                          />
+                        )}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="lg:col-span-8 grid grid-cols-1 gap-8 sm:grid-cols-12 sm:items-center lg:pl-8">
+              <div className="sm:col-span-5 flex items-center justify-start sm:justify-center">
+                <span
+                  aria-hidden="true"
+                  lang="ja"
+                  className="font-kanji text-[8.5rem] sm:text-[10.5rem] leading-none text-paper-white select-none"
+                >
+                  {currentMotif.kanji}
+                </span>
+              </div>
+
+              {null}
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );
