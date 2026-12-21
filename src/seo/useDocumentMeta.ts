@@ -216,7 +216,23 @@ export function useDocumentMeta(
     upsertMetaTag('name', 'description', meta.description);
     upsertMetaTag('name', 'robots', meta.robots);
 
+    upsertMetaTag('property', 'og:type', meta.ogType);
+    upsertMetaTag('property', 'og:site_name', 'Namuru Iwatani');
+    upsertMetaTag('property', 'og:title', meta.title);
+    upsertMetaTag('property', 'og:description', meta.description);
+    upsertMetaTag('property', 'og:url', fullUrl);
+    upsertMetaTag('property', 'og:image', ogImageUrl);
+    upsertMetaTag('property', 'og:image:type', 'image/jpeg');
+    upsertMetaTag('property', 'og:image:width', '1200');
+    upsertMetaTag('property', 'og:image:height', '630');
+    upsertMetaTag('property', 'og:image:alt', meta.title);
 
+    upsertMetaTag('name', 'twitter:card', 'summary_large_image');
+    upsertMetaTag('name', 'twitter:url', fullUrl);
+    upsertMetaTag('name', 'twitter:title', meta.title);
+    upsertMetaTag('name', 'twitter:description', meta.description);
+    upsertMetaTag('name', 'twitter:image', ogImageUrl);
+    upsertMetaTag('name', 'twitter:image:alt', meta.title);
 
     let ldEl = document.head.querySelector<HTMLScriptElement>('#namuru-jsonld');
     if (!ldEl) {
