@@ -155,3 +155,47 @@ export const WavePathTypography: React.FC<{
   );
 };
 
+export const FluidTextAperture: React.FC<{
+  headline: string;
+  imageSrc: string;
+}> = ({ headline, imageSrc }) => {
+  const textRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    return organismPhysics.subscribe((snap) => {
+      if (!textRef.current) return;
+      const px = 50 + snap.nx * 8;
+      const py = 20 + snap.scrollProgress * 60 + snap.ny * 6;
+      textRef.current.style.backgroundPosition = `${px.toFixed(1)}% ${py.toFixed(1)}%`;
+    });
+  }, []);
+
+  return (
+    <div className="relative overflow-hidden py-8 sm:py-14">
+      <FitLine
+        textForMeasure={headline}
+        textClassName="font-kanji font-bold leading-[1.06] tracking-[0.04em]"
+        minPx={32}
+        maxPx={208}
+        fillRatio={0.96}
+      >
+        <div
+          ref={textRef}
+          lang="ja"
+          className="text-transparent bg-clip-text select-none"
+          style={{
+            backgroundImage: `linear-gradient(135deg, rgba(131,178,164,0.34), rgba(237,239,233,0.22)), url(${imageSrc})`,
+            backgroundSize: 'cover',
+            backgroundPosition: '50% 50%',
+            WebkitBackgroundClip: 'text',
+          }}
+        >
+          {headline}
+        </div>
+      </FitLine>
+    </div>
+  );
+};
