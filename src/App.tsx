@@ -21,7 +21,7 @@ import {
 import { PALETTE } from './styles/palette';
 import { BrandMark } from './components/BrandMark';
 import { SpatialIndex } from './components/SpatialIndex';
-
+import { FluidTransition } from './components/FluidTransition';
 import { OpeningSequence } from './components/OpeningSequence';
 
 import { CaseStudyModal } from './components/CaseStudyModal';
@@ -311,7 +311,14 @@ export default function App() {
 
         {introActive && <OpeningSequence onComplete={() => setIntroActive(false)} />}
 
-
+      <FluidTransition
+        active={transitionActive}
+        markerIndex={transitionMeta.index}
+        markerKanji={transitionMeta.kanji}
+        markerTitle={transitionMeta.title}
+        targetSurfaceBg={transitionMeta.bg}
+        targetLight={transitionMeta.light}
+      />
 
       <SpatialIndex
         activeRoute={route}
