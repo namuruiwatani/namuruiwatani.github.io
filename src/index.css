@@ -102,3 +102,20 @@
   max-width: var(--measure-editorial);
 }
 
+@layer utilities {
+  .text-stroke-ivory {
+    -webkit-text-stroke: 1.2px rgba(237, 239, 233, 0.44);
+    color: transparent;
+  }
+
+  .text-stroke-ink {
+    -webkit-text-stroke: 1.2px rgba(20, 25, 35, 0.35);
+    color: transparent;
+  }
+
+  .text-stroke-mineral {
+    -webkit-text-stroke: 1.2px rgba(131, 178, 164, 0.72);
+    color: transparent;
+  }
+}
+
