@@ -8,8 +8,17 @@ export interface ParsedRoute {
   canonicalPath: string;
 }
 
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+export function appHref(path: string): string {
+  return basePath + path;
+}
+
 export function normalizePathname(rawPathname: string): string {
-  const clean = rawPathname.replace(/\/+$/, '');
+  const localPath = basePath && (rawPathname === basePath || rawPathname.startsWith(basePath + '/'))
+    ? rawPathname.slice(basePath.length) || '/'
+    : rawPathname;
+  const clean = localPath.replace(/\/+$/, '');
   return clean === '' ? '/' : clean;
 }
 

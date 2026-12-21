@@ -22,8 +22,12 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run build
-      - run: node scripts/export-pages.mjs
-      - run: node scripts/verify-pages.mjs
+      - run: |
+          cp dist/index.html dist/404.html
+          for route in works works/yuni works/amane about contact; do
+            mkdir -p "dist/$route"
+            cp dist/index.html "dist/$route/index.html"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

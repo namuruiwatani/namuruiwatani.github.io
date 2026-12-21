@@ -5,6 +5,7 @@ import { IDENTITY, type RouteId } from '../data/universeData';
 import { organismPhysics } from '../physics/organismPhysics';
 import { BrandMark } from './BrandMark';
 import { useDialogA11y } from '../utils/useDialogA11y';
+import { appHref } from '../utils/routing';
 
 interface SpatialIndexProps {
   activeRoute: RouteId | 'not-found';
@@ -103,7 +104,7 @@ export const SpatialIndex: React.FC<SpatialIndexProps> = ({
       <div inert={chromeInert}>
         <div className="fixed top-4 left-4 z-40 sm:top-7 sm:left-8">
           <a
-            href="/"
+            href={appHref('/')}
             onClick={(e) => handleLinkClick(e, 'home')}
             aria-label="Return to Home"
             data-cursor="magnetic"
@@ -165,7 +166,7 @@ export const SpatialIndex: React.FC<SpatialIndexProps> = ({
               return (
                 <a
                   key={item.id}
-                  href={item.href}
+                  href={appHref(item.href)}
                   onClick={(e) => handleLinkClick(e, item.id)}
                   aria-current={active ? 'page' : undefined}
                   aria-label={`${item.index}. ${item.label}`}
@@ -235,7 +236,7 @@ export const SpatialIndex: React.FC<SpatialIndexProps> = ({
                 return (
                   <li key={item.id}>
                     <a
-                      href={item.href}
+                      href={appHref(item.href)}
                       onClick={(e) => handleLinkClick(e, item.id)}
                       aria-current={active ? 'page' : undefined}
                       data-cursor="magnetic"

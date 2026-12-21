@@ -1,4 +1,5 @@
 import React from 'react';
+import { appHref } from '../utils/routing';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import type { RouteId } from '../data/universeData';
 
@@ -44,7 +45,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({ pathname, onNavigate
 
         <nav aria-label="Recovery destinations" className="flex flex-wrap gap-4">
           <a
-            href="/"
+            href={appHref('/')}
             onClick={(e) => handleLink(e, 'home')}
             data-cursor="magnetic"
             className="inline-flex items-center gap-2 border border-celadon bg-celadon px-5 py-3 font-mono-tabular text-xs font-medium tracking-[0.14em] text-sumi uppercase hover:bg-celadon/90 min-h-[44px]"
@@ -54,7 +55,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({ pathname, onNavigate
           </a>
 
           <a
-            href="/works"
+            href={appHref('/works')}
             onClick={(e) => handleLink(e, 'works')}
             data-cursor="magnetic"
             className="inline-flex items-center gap-2 border border-paper-white/24 px-5 py-3 font-mono-tabular text-xs tracking-[0.14em] text-paper-white uppercase hover:border-celadon hover:text-celadon min-h-[44px]"

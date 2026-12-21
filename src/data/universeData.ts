@@ -193,7 +193,7 @@ export const PROJECTS: ProjectEntry[] = [
       'Vitest',
     ],
     repoUrl: 'https://github.com/namuruiwatani/yuni',
-    image: '/assets/results-placeholder_955d79a7.png',
+    image: import.meta.env.BASE_URL + 'assets/results-placeholder_955d79a7.png',
     imageWidth: 2544,
     imageHeight: 1424,
     imageAlt:
@@ -237,7 +237,7 @@ export const PROJECTS: ProjectEntry[] = [
     ],
     repoUrl: 'https://github.com/namuruiwatani/amane',
     liveUrl: 'https://namuruiwatani.github.io/amane/',
-    image: '/assets/amane__2__658990e4.png',
+    image: import.meta.env.BASE_URL + 'assets/amane__2__658990e4.png',
     imageWidth: 2366,
     imageHeight: 1424,
     imageAlt:

@@ -1,4 +1,5 @@
 import React from 'react';
+import { appHref } from '../utils/routing';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS, type ProjectEntry, type RouteId } from '../data/universeData';
 import { BrandMark } from '../components/BrandMark';
@@ -99,7 +100,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onSelectProject 
         >
           <div className="flex items-center gap-8">
             <a
-              href="/works"
+              href={appHref('/works')}
               onClick={(e) => handleChapterLink(e, 'works')}
               data-cursor="magnetic"
               className="inline-flex items-center gap-2 tracking-[0.16em] text-paper-white uppercase hover:text-celadon transition-colors whitespace-nowrap shrink-0"
@@ -108,7 +109,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onSelectProject 
               <ArrowUpRight className="h-3.5 w-3.5 text-celadon" aria-hidden="true" />
             </a>
             <a
-              href="/about"
+              href={appHref('/about')}
               onClick={(e) => handleChapterLink(e, 'about')}
               data-cursor="magnetic"
               className="tracking-[0.16em] text-stone uppercase hover:text-paper-white transition-colors whitespace-nowrap shrink-0"
@@ -116,7 +117,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onSelectProject 
               02. About
             </a>
             <a
-              href="/contact"
+              href={appHref('/contact')}
               onClick={(e) => handleChapterLink(e, 'contact')}
               data-cursor="magnetic"
               className="tracking-[0.16em] text-stone uppercase hover:text-paper-white transition-colors whitespace-nowrap shrink-0"
@@ -178,7 +179,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onSelectProject 
           className="grid grid-cols-2 gap-3 border-t border-paper-white/14 bg-indigo-slate/75 backdrop-blur-xs pt-5 font-mono-tabular text-xs uppercase tracking-[0.14em]"
         >
           <a
-            href="/works"
+            href={appHref('/works')}
             onClick={(e) => handleChapterLink(e, 'works')}
             className="flex items-center justify-between border border-paper-white/20 px-4 py-3 text-left text-paper-white min-h-[48px]"
           >
@@ -186,7 +187,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onSelectProject 
             <ArrowUpRight className="h-3.5 w-3.5 text-celadon" aria-hidden="true" />
           </a>
           <a
-            href="/about"
+            href={appHref('/about')}
             onClick={(e) => handleChapterLink(e, 'about')}
             className="flex items-center justify-between border border-paper-white/20 px-4 py-3 text-left text-paper-white min-h-[48px]"
           >
@@ -194,7 +195,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onSelectProject 
             <ArrowUpRight className="h-3.5 w-3.5 text-celadon" aria-hidden="true" />
           </a>
           <a
-            href="/contact"
+            href={appHref('/contact')}
             onClick={(e) => handleChapterLink(e, 'contact')}
             className="col-span-2 flex items-center justify-between border border-paper-white/20 px-4 py-3 text-left text-paper-white min-h-[48px]"
           >
@@ -231,7 +232,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onSelectProject 
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
               <a
-                href="/works"
+                href={appHref('/works')}
                 onClick={(e) => handleChapterLink(e, 'works')}
                 data-cursor="magnetic"
                 className="inline-flex items-center text-paper-white hover:text-celadon transition-colors min-h-[44px]"

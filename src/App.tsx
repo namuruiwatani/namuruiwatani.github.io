@@ -12,6 +12,7 @@ import {
 import { organismPhysics } from './physics/organismPhysics';
 import { scrollLock } from './utils/scrollLock';
 import {
+  appHref,
   buildAppPath,
   normalizePathname,
   parseAppUrl,
@@ -174,7 +175,7 @@ export default function App() {
       clearPendingTransition();
 
       if (opts.pushHistory && normalizePathname(window.location.pathname) !== opts.targetPath) {
-        window.history.pushState({ route: nextRoute }, '', opts.targetPath);
+        window.history.pushState({ route: nextRoute }, '', appHref(opts.targetPath));
       }
       setPathname(opts.targetPath);
 
@@ -289,7 +290,7 @@ export default function App() {
     }
     const nextUrl = buildAppPath('works', { projectId: project.id });
     if (normalizePathname(window.location.pathname) !== nextUrl) {
-      window.history.pushState({ projectId: project.id }, '', nextUrl);
+      window.history.pushState({ projectId: project.id }, '', appHref(nextUrl));
     }
     setPathname(nextUrl);
     setSelectedProject(project);
@@ -301,7 +302,7 @@ export default function App() {
       ? '/works'
       : returnPathBeforeModalRef.current;
     if (normalizePathname(window.location.pathname) !== restorePath) {
-      window.history.pushState({ path: restorePath }, '', restorePath);
+      window.history.pushState({ path: restorePath }, '', appHref(restorePath));
     }
     setPathname(restorePath);
   }, []);
@@ -395,21 +396,21 @@ export default function App() {
               </div>
               <nav aria-label="Footer navigation" className="hidden sm:flex items-center gap-4">
                 <a
-                  href="/works"
+                  href={appHref('/works')}
                   onClick={(e) => handleFooterLink(e, 'works')}
                   className={chapter.light ? 'hover:text-verdigris' : 'hover:text-celadon'}
                 >
                   Works
                 </a>
                 <a
-                  href="/about"
+                  href={appHref('/about')}
                   onClick={(e) => handleFooterLink(e, 'about')}
                   className={chapter.light ? 'hover:text-verdigris' : 'hover:text-celadon'}
                 >
                   About
                 </a>
                 <a
-                  href="/contact"
+                  href={appHref('/contact')}
                   onClick={(e) => handleFooterLink(e, 'contact')}
                   className={chapter.light ? 'hover:text-verdigris' : 'hover:text-celadon'}
                 >
