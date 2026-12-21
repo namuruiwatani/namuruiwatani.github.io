@@ -119,3 +119,88 @@
   }
 }
 
+@keyframes svgDraw {
+  from {
+    stroke-dashoffset: 402;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes brandRingDrawInner {
+  from {
+    stroke-dashoffset: 314;
+    opacity: 0.15;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 0.7;
+  }
+}
+
+@keyframes brandArcOuterSettle {
+  from {
+    opacity: 0;
+    transform: rotate(-72deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes brandArcInnerSettle {
+  from {
+    opacity: 0;
+    transform: rotate(96deg);
+  }
+  to {
+    opacity: 0.88;
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes brandStarSettle {
+  from {
+    opacity: 0;
+    transform: translate(80px, 80px) scale(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: translate(80px, 80px) scale(1.3);
+  }
+}
+
+.brand-trigger .brand-arc-outer,
+.brand-trigger .brand-arc-inner {
+  transition: transform 0.55s var(--ease-editorial);
+}
+
+.brand-trigger:hover .brand-arc-outer,
+.brand-trigger:focus-visible .brand-arc-outer {
+  transform: rotate(42deg);
+}
+
+.brand-trigger:hover .brand-arc-inner,
+.brand-trigger:focus-visible .brand-arc-inner {
+  transform: rotate(-58deg);
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #364152;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-celadon);
+}
+
