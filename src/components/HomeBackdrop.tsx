@@ -11,7 +11,23 @@ export const HomeBackdrop: React.FC = () => {
   const [desktopErr, setDesktopErr] = useState(false);
   const [mobileErr, setMobileErr] = useState(false);
 
-  
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    return organismPhysics.subscribe((snap) => {
+      const tx = -snap.nx * 10;
+      const ty = -snap.ny * 7 + snap.scrollProgress * 32;
+
+      if (desktopPlateRef.current) {
+        desktopPlateRef.current.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(1.045)`;
+      }
+      if (mobilePlateRef.current) {
+        const mTy = snap.scrollProgress * 20;
+        mobilePlateRef.current.style.transform = `translate3d(0, ${mTy.toFixed(1)}px, 0) scale(1.03)`;
+      }
+    });
+  }, []);
 
   return (
     <div
