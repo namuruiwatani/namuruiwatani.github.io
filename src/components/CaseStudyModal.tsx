@@ -326,7 +326,44 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           </div>
         </div>
 
-        {null}
+        <nav
+          aria-label="Project navigation"
+          className="mt-16 grid grid-cols-1 gap-6 border-t border-paper-white/14 pt-8 sm:grid-cols-2"
+        >
+          <button
+            type="button"
+            onClick={() => handleStep(prevProject, -1)}
+            data-cursor="magnetic"
+            className="flex items-center justify-between border-b border-paper-white/14 pb-5 text-left transition-colors hover:border-celadon min-h-[64px]"
+          >
+            <div>
+              <span className="font-mono-tabular text-xs tracking-[0.14em] text-stone uppercase">
+                Previous Project
+              </span>
+              <p className="mt-1 font-display text-lg font-bold text-paper-white">
+                {prevProject.index}. {prevProject.title}
+              </p>
+            </div>
+            <ArrowLeft className="h-5 w-5 text-celadon shrink-0" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleStep(nextProject, 1)}
+            data-cursor="magnetic"
+            className="flex items-center justify-between border-b border-paper-white/14 pb-5 text-left transition-colors hover:border-celadon min-h-[64px]"
+          >
+            <div>
+              <span className="font-mono-tabular text-xs tracking-[0.14em] text-stone uppercase">
+                Next Project
+              </span>
+              <p className="mt-1 font-display text-lg font-bold text-paper-white">
+                {nextProject.index}. {nextProject.title}
+              </p>
+            </div>
+            <ArrowRight className="h-5 w-5 text-celadon shrink-0" aria-hidden="true" />
+          </button>
+        </nav>
       </div>
     </div>
   );
