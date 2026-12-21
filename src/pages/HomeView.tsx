@@ -10,7 +10,7 @@ import {
   PhysicsFluidText,
   WavePathTypography,
 } from '../components/KineticTypography';
-import opticalImg from '../assets/images/home_arch_desktop_1797440824650.jpg';
+import opticalImg from '../assets/images/work_optical_celadon_1797438411176.jpg';
 
 interface HomeViewProps {
   onNavigate: (route: RouteId) => void;
