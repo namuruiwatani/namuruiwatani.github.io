@@ -142,7 +142,7 @@ export const WorksView: React.FC<WorksViewProps> = ({ onSelectProject }) => {
 
                   <div className="space-y-4 border-t border-ink/12 pt-4">
                     <p className="font-mono-tabular text-xs text-ink-muted">
-                      {project.stack.join(' · ')}
+                      {project.stack.slice(0, 6).join(' · ')}
                     </p>
 
                     <div className="flex flex-wrap items-center gap-4">
